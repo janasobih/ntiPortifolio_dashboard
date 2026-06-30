@@ -1,0 +1,80 @@
+/* ===========================
+   Navbar
+=========================== */
+
+.navbar-custom {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border-radius: 50px;
+
+  width: 90%;
+  max-width: 1100px;
+
+  margin: 20px auto;
+
+  padding: 12px 20px;
+
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Brand */
+
+.navbar-brand {
+  font-size: 24px;
+  font-weight: 700;
+  color: #4e342e !important;
+}
+
+/* Links */
+
+.nav-link {
+  color: #6d4c41 !important;
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0 8px;
+  padding: 10px 20px;
+  border-radius: 30px;
+  transition: 0.3s;
+}
+
+/* Hover */
+
+.nav-link:hover {
+  background: #d7c0ae;
+  color: #4e342e !important;
+  transform: translateY(-2px);
+}
+
+/* Active */
+
+.nav-link.active {
+  background: #6d4c41;
+  color: #fff !important;
+  box-shadow: 0 8px 20px rgba(109, 76, 65, 0.25);
+}
+
+/* Toggle Button */
+
+.navbar-toggler {
+  border: none;
+  box-shadow: none !important;
+}
+
+/* Mobile */
+
+@media (max-width: 992px) {
+  .navbar-custom {
+    border-radius: 20px;
+  }
+
+  .navbar-nav {
+    margin-top: 15px;
+  }
+
+  .nav-link {
+    margin: 6px 0;
+    text-align: center;
+  }
+}

@@ -1,0 +1,39 @@
+<div class="dashboard">
+  <div class="dashboard-header">
+    <span class="badge">Dashboard</span>
+    <h2>Edit Contact Section</h2>
+    <p>Update your contact information.</p>
+  </div>
+
+  <form [formGroup]="contact" (ngSubmit)="onSubmit()">
+    <div class="card">
+      <div class="inputs">
+        <div class="contact-item">
+          <div class="input-group">
+            <label>Label</label>
+            <input type="text" formControlName="label" />
+          </div>
+
+          <div class="input-group">
+            <label>Value</label>
+            <input type="text" formControlName="value" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="save" type="submit">Save Changes</button>
+  </form>
+
+  @if (contacts.length > 0) {
+    @for (item of contacts; track item._id) {
+      <div class="contact-card">
+        <h3>{{ item.label }}</h3>
+        <p>{{ item.value }}</p>
+        <button type="button" (click)="deleteContact(item)">Delete</button>
+      </div>
+    }
+  } @else {
+    <div class="empty-state">No contacts available</div>
+  }
+</div>

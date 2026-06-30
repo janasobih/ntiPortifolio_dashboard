@@ -1,0 +1,73 @@
+<div class="dashboard">
+  <div class="dashboard-header">
+    <h2>Projects Dashboard</h2>
+    <p>Add your portfolio projects</p>
+  </div>
+
+  <form class="card" [formGroup]="myForm" (ngSubmit)="onSubmit()">
+    <div class="inputs">
+      <div class="input-group">
+        <label>Project Title</label>
+        <input type="text" formControlName="title" />
+      </div>
+
+      <div class="input-group">
+        <label>Description</label>
+        <textarea formControlName="desc"></textarea>
+      </div>
+
+      <div class="input-group">
+        <label>Technologies</label>
+        <input type="text" formControlName="tech" placeholder="Angular, Node, MongoDB" />
+      </div>
+
+      <div class="input-group">
+        <label>Github Link</label>
+        <input type="text" formControlName="githubLink" />
+      </div>
+
+      <div class="input-group">
+        <label>Live Demo</label>
+        <input type="text" formControlName="liveDemo" />
+      </div>
+
+      <div class="input-group">
+        <label>Project Image</label>
+        <input type="file" (change)="onFileChange($event)" />
+      </div>
+
+      <button class="save" type="submit">Add Project</button>
+    </div>
+  </form>
+
+  <div class="projects-grid">
+    @for (project of projects; track project._id) {
+      <div class="project-card">
+        <div class="card-actions">
+          <!-- <button class="edit-btn" (click)="editProject(project)">Edit</button> -->
+
+          <button class="delete-btn" (click)="deleteProject(project._id)">Delete</button>
+        </div>
+        <img [src]="project.img" [alt]="project.title" />
+
+        <div class="project-content">
+          <h3>{{ project.title }}</h3>
+
+          <p>{{ project.desc }}</p>
+
+          <div class="project-tech">
+            @for (tech of project.tech; track tech) {
+              <span>{{ tech }}</span>
+            }
+          </div>
+
+          <div class="project-links">
+            <a [href]="project.liveDemo" target="_blank" class="btn-fill"> Live Demo </a>
+
+            <a [href]="project.githubLink" target="_blank" class="btn-outline"> GitHub </a>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

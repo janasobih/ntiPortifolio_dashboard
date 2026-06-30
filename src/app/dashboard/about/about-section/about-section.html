@@ -1,0 +1,39 @@
+<div class="dashboard">
+  <div class="dashboard-header">
+    <h2>About Dashboard</h2>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="add-form">
+    <div class="input-group">
+      <label>Title</label>
+      <input type="text" formControlName="title" />
+    </div>
+
+    <div class="input-group">
+      <label>Details</label>
+      <textarea formControlName="details"></textarea>
+    </div>
+
+    <button type="submit">Add</button>
+  </form>
+
+  <div class="cards">
+    @for (item of abouts; track item._id) {
+      <div class="card">
+        <div class="input-group">
+          <label>Title</label>
+          <textarea>{{ item.title }}</textarea>
+        </div>
+
+        <div class="input-group">
+          <label>Details</label>
+          <textarea>{{ item.details }}</textarea>
+        </div>
+
+        <div class="actions">
+          <button type="button" (click)="removeItem(item._id)">Delete</button>
+        </div>
+      </div>
+    }
+  </div>
+</div>

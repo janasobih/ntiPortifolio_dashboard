@@ -1,0 +1,109 @@
+/* ===== Container ===== */
+.skills-dashboard {
+  margin-top: 40px;
+}
+
+/* ===== Header ===== */
+.skills-dashboard .header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.skills-dashboard .header h2 {
+  font-size: 30px;
+  color: var(--text);
+}
+
+/* ===== Form ===== */
+.skills-dashboard .form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+/* Input */
+.skills-dashboard input {
+  flex: 1;
+
+  padding: 14px 16px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--text);
+
+  font-size: 15px;
+
+  transition: 0.3s;
+}
+
+.skills-dashboard input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(109, 76, 65, 0.15);
+}
+
+/* Add Button */
+.skills-dashboard button {
+  padding: 12px 18px;
+  border-radius: 12px;
+
+  border: none;
+  cursor: pointer;
+
+  background: var(--secondary);
+  color: var(--primary-dark);
+
+  font-weight: 600;
+
+  transition: 0.3s;
+}
+
+.skills-dashboard button:hover {
+  background: var(--primary);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* ===== List ===== */
+.skills-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Skill Card */
+.skills-list .card {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(15px);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+
+  padding: 15px 20px;
+  margin-bottom: 12px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  transition: 0.3s;
+}
+
+.skills-list .card:hover {
+  transform: translateY(-3px);
+}
+
+/* Delete Button (override) */
+.skills-list .card button {
+  background: #e74c3c;
+  color: #fff;
+
+  padding: 8px 14px;
+  border-radius: 18px;
+
+  font-size: 13px;
+}
+
+.skills-list .card button:hover {
+  background: #c0392b;
+}

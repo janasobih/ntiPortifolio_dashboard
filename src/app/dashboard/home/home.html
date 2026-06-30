@@ -1,0 +1,41 @@
+<div class="dashboard">
+  <div class="dashboard-header">
+    <span class="badge">Dashboard</span>
+    <h2>Edit Home Section</h2>
+    <p>Update your portfolio home information.</p>
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div class="card">
+      <div class="image-upload">
+        <div class="preview">
+          <img [src]="previewImage" />
+        </div>
+
+        <label class="upload-btn">
+          Upload Photo
+          <input type="file" hidden (change)="onImageChange($event)" />
+        </label>
+      </div>
+
+      <div class="inputs">
+        <div class="input-group">
+          <label>Your Name</label>
+          <input type="text" formControlName="name" />
+        </div>
+
+        <div class="input-group">
+          <label>Job Title</label>
+          <input type="text" formControlName="jopDesc" />
+        </div>
+
+        <div class="input-group">
+          <label>About You</label>
+          <textarea formControlName="aboutDesc"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <button class="save" type="submit">Save Changes</button>
+  </form>
+</div>
